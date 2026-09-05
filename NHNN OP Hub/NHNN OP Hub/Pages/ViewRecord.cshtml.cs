@@ -61,7 +61,7 @@ namespace NHNN_OP_Hub.Pages
         [BindProperty]
         public bool stage_isPrivate { get; set; } = false;
         [BindProperty]
-        public float? rxCost { get; set; } = null;
+        public decimal? rxCost { get; set; } = null;
         [BindProperty]
         public bool stage_rxCost { get; set; } = false;
         [BindProperty]

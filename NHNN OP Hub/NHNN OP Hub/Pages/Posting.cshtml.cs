@@ -54,7 +54,7 @@ namespace NHNN_OP_Hub.Pages
         public bool isPrivate { get; set; } = false;
 
         [BindProperty]
-        public float rxCost { get; set; } = 0;
+        public decimal rxCost { get; set; } = 0;
 
         [BindProperty]
         public int? reciptNum { get; set; } = null;

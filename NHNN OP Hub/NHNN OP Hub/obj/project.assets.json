@@ -3210,23 +3210,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\sd199\\.nuget\\packages\\": {},
+    "C:\\Users\\Scott\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\sd199\\Desktop\\NHNN OP Hub\\NHNN OP Hub\\NHNN OP Hub\\NHNN OP Hub.csproj",
+      "projectUniqueName": "C:\\Users\\Scott\\Desktop\\NHNN OP Portal\\NHNN OP Hub\\NHNN OP Hub\\NHNN OP Hub.csproj",
       "projectName": "NHNN OP Hub",
-      "projectPath": "C:\\Users\\sd199\\Desktop\\NHNN OP Hub\\NHNN OP Hub\\NHNN OP Hub\\NHNN OP Hub.csproj",
-      "packagesPath": "C:\\Users\\sd199\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\sd199\\Desktop\\NHNN OP Hub\\NHNN OP Hub\\NHNN OP Hub\\obj\\",
+      "projectPath": "C:\\Users\\Scott\\Desktop\\NHNN OP Portal\\NHNN OP Hub\\NHNN OP Hub\\NHNN OP Hub.csproj",
+      "packagesPath": "C:\\Users\\Scott\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Scott\\Desktop\\NHNN OP Portal\\NHNN OP Hub\\NHNN OP Hub\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\sd199\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Scott\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -3254,7 +3254,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.300"
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net10.0": {
@@ -3309,7 +3309,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

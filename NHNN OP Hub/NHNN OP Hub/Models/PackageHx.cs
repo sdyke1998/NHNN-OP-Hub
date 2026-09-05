@@ -8,7 +8,6 @@ namespace NHNN_OP_Hub.Models
 {
     public class PackageChange
     {
-
         private readonly DateTime Timestamp;
         private readonly List<string> FieldNames;
         private readonly List<string> FieldValues;
@@ -69,14 +68,13 @@ namespace NHNN_OP_Hub.Models
             if (n_FieldsChanged == 1) return $"{Timestamp} : Package Created.";
 
             string output = $"{Timestamp} : ";
-
+                
             for(int i = 0; i < n_FieldsChanged; i++)
             {
                 output += $"{FieldNames[i]} was changed to {FieldValues[i]}.";
                 if (i - 1 != n_FieldsChanged) output += " ";
             }
 
-            Console.WriteLine(FieldNames);
             return output;
         }
     }
@@ -86,6 +84,8 @@ namespace NHNN_OP_Hub.Models
     {
         private List<PackageChange> Changes { get; set; } = new List<PackageChange>();
         public int Length => Changes.Count; //Lambda notation used as a shorthand for a getter with no setter.
+
+
 
         public IEnumerator GetEnumerator()
         {

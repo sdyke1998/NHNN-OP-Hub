@@ -7,6 +7,84 @@ using NHNN_OP_Hub.Models;
 
 namespace NHNN_OP_Hub.Pages
 {
+    public static class VerifyPackages
+    {
+        public static bool IsPatientPackageValid(PatientPackage patientPackage, out string message)
+        {
+            bool output = true;
+            message = "";
+
+            if (patientPackage == null)
+            {
+                message = "Package is null";
+                return false;
+            }
+            if (patientPackage.MRN.Length != 8)
+            {
+                message += "The MRN is missing digits!\n";
+                output &= false;
+            }
+            if(patientPackage.DateDispensed.Day < DateTime.Now.Day)
+            {
+                message += "The date of dispensing cannot be before today!\n";
+                output &= false;
+            }
+            if(patientPackage.RxCost < 0)
+            {
+                message += "The cost of the prescription cannot be less than zero!\n";
+                output &= false;
+            }
+            if(patientPackage.ReciptNumber is not null)
+            {
+                if(patientPackage.ReciptNumber < 100 || patientPackage.ReciptNumber > 999)
+                {
+                    message += "Recipt number is not within a suitable range!\n";
+                    output &= false;
+                }
+            }
+            return output;
+        }
+        public static bool IsPostingPackageValid(PostingPackage postingPackage, out string message)
+        {
+            bool output = IsPatientPackageValid(postingPackage, out message);
+            if (!output) return false;
+
+            int trackingNumLength = postingPackage.TrackingNumber.Length;
+
+            if(trackingNumLength < 9 || trackingNumLength > 27) //This is RM's standard length but we only use SE or NZ prefixed packages which are all the same length
+            {
+                message += "The tracking number is the wrong length!\n";
+                output &= false;
+            }
+            if (postingPackage.TrackingNumber[0] != 'G' || postingPackage.TrackingNumber[1] != 'N')
+            {
+                message += "The tracking number must start with 'NZ' or 'GB'\n";
+                output &= false;
+            }
+            if(postingPackage.TrackingNumber.Substring(trackingNumLength - 2, trackingNumLength) != "GB")
+            {
+                message += "Invalid tracking number. The tracking number must end with 'GB'\n";
+                output &= false;
+            }
+            return output;
+        }
+        public static bool IsOutpatientPackageValid(OutpatientPackage outpatientPackage, out string message)
+        {
+            bool output = IsPatientPackageValid(outpatientPackage, out message);
+            if (!output) return false;
+
+            if(outpatientPackage.TicketNumber is not null)
+            {
+                if(outpatientPackage.TicketNumber < 1 && outpatientPackage.TicketNumber > 999)
+                {
+                    message += "The ticket number must be between 1 and 999 (inclusive)!\n";
+                    output &= false;
+                }
+            }
+            return output;
+        }
+    }
+
     [Authorize]
     public class OutpatientsModel : PageModel
     {
@@ -44,7 +122,7 @@ namespace NHNN_OP_Hub.Pages
         [BindProperty]
         public bool isPrivate { get; set; } = false;
         [BindProperty]
-        public float rxCost { get; set; } = 0; //Nullable type is not necessary since: pt not paying <=> they've spent £0 on the rx
+        public decimal rxCost { get; set; } = 0; //Nullable type is not necessary since: pt not paying <=> they've spent £0 on the rx
         [BindProperty]
         public int? reciptNum { get; set; } = null;
         [BindProperty]
