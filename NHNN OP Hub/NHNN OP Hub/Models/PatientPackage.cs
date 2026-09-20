@@ -16,7 +16,7 @@ namespace NHNN_OP_Hub.Models
         public bool IsPrivate { get; set; }
         public decimal RxCost { get; set; }
         public int? ReciptNumber { get; set; }
-        public PackageHistory History { get; set; }
+        public PackageHistory History { get; set; } = null!;
     }
 
     public class PostingPackage : PatientPackage

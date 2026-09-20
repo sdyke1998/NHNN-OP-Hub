@@ -55,8 +55,8 @@ namespace NHNN_OP_Hub.Migrations.PatientPackageDb
                     b.Property<int?>("ReciptNumber")
                         .HasColumnType("int");
 
-                    b.Property<float>("RxCost")
-                        .HasColumnType("real");
+                    b.Property<decimal>("RxCost")
+                        .HasColumnType("decimal(18,2)");
 
                     b.HasKey("WorkRequestID");
 
@@ -106,6 +106,10 @@ namespace NHNN_OP_Hub.Migrations.PatientPackageDb
                         {
                             b1.Property<int>("PatientPackageWorkRequestID")
                                 .HasColumnType("int");
+
+                            b1.PrimitiveCollection<string>("Changes")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
 
                             b1.HasKey("PatientPackageWorkRequestID");
 

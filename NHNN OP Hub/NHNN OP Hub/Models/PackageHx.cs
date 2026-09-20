@@ -80,21 +80,13 @@ namespace NHNN_OP_Hub.Models
     }
 
     [Owned] //This annotator lets EF know that this class will be owned by each PatientPackage and will not create a primary key for objects of this type.
-    public class PackageHistory : IEnumerable
+    public class PackageHistory
     {
-        private List<PackageChange> Changes { get; set; } = new List<PackageChange>();
-        public int Length => Changes.Count; //Lambda notation used as a shorthand for a getter with no setter.
-
-
-
-        public IEnumerator GetEnumerator()
-        {
-            return Changes.GetEnumerator();
-        }
-
+        public List<string> Changes { get; set; } = new List<string>();
+        
         public static PackageHistory operator + (PackageHistory thisPackageChange, PackageChange changeToAdd)
         {
-            thisPackageChange.Changes.Add(changeToAdd);
+            thisPackageChange.Changes.Add(changeToAdd.ToString());
             return thisPackageChange;
         }
     }

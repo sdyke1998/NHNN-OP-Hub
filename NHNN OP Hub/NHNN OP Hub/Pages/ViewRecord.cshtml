@@ -42,7 +42,7 @@
     </div>
 
     <div class="package-history">
-        @foreach(var change in Model.PackageToView.History)
+        @foreach(var change in Model.PackageToView.History.Changes)
         {
             <p>@change</p>
         }
