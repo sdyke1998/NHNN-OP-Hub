@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 using System.Security.Claims;
 using NHNN_OP_Hub.Data;
 using NHNN_OP_Hub.Models;
@@ -12,9 +13,11 @@ namespace NHNN_OP_Hub.Pages
     public class LoginModel : PageModel
     {
         private readonly UserDbContext dbContext;
-        public LoginModel(UserDbContext _dbContext)
+        private readonly PasswordHasher<User> passwordHasher;
+        public LoginModel(UserDbContext _dbContext, PasswordHasher<User> _passwordHasher)
         {
             this.dbContext = _dbContext;
+            this.passwordHasher = _passwordHasher;
         }
 
         [BindProperty]
@@ -37,7 +40,7 @@ namespace NHNN_OP_Hub.Pages
                 return Page();
             }
 
-            if (user.password == Password) //You will need to ammend this to work with user database
+            if (passwordHasher.VerifyHashedPassword(user, user.password, Password) != PasswordVerificationResult.Failed) 
             {
                 List<Claim> claims = new List<Claim>
                 {
@@ -51,14 +54,12 @@ namespace NHNN_OP_Hub.Pages
                 await HttpContext.SignInAsync(
                     CookieAuthenticationDefaults.AuthenticationScheme,
                     new ClaimsPrincipal(claimsIdentity));
-
+                
                 return RedirectToPage("/Home");
             }
 
             ErrorMessage = "Invalid username or password";
             return Page();
         }
-
-
     }
 }

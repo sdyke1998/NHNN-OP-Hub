@@ -17,6 +17,7 @@ namespace NHNN_OP_Hub.Models
         public decimal RxCost { get; set; }
         public int? ReciptNumber { get; set; }
         public PackageHistory History { get; set; } = null!;
+        public bool IsDeleted { get; set; } = false;
     }
 
     public class PostingPackage : PatientPackage

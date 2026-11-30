@@ -65,14 +65,15 @@ namespace NHNN_OP_Hub.Models
 
         public override string ToString()
         {
-            if (n_FieldsChanged == 1) return $"{Timestamp} : Package Created.";
+            if (n_FieldsChanged == 1 && FieldValues[0] == "") return $"{Timestamp} : Package Created.";
 
             string output = $"{Timestamp} : ";
                 
             for(int i = 0; i < n_FieldsChanged; i++)
             {
-                output += $"{FieldNames[i]} was changed to {FieldValues[i]}.";
-                if (i - 1 != n_FieldsChanged) output += " ";
+                output += $"{FieldNames[i]} was changed to {FieldValues[i]}";
+                if (i + 1 != n_FieldsChanged) output += ", and ";
+                else output += '.';
             }
 
             return output;

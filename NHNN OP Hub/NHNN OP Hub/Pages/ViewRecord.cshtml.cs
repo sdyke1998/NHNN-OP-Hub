@@ -188,11 +188,12 @@ namespace NHNN_OP_Hub.Pages
             PackageToView.History += PackageChange.GetPackageChange(PackageToView, dbContext);
             dbContext.SaveChanges();
         }
-
+ 
         public async Task<IActionResult> OnPostDeletePatientAsync()
         {
-            PackageToView = dbContext.PatientPackages.Find(workRequestID);
-            dbContext.PatientPackages.Remove(PackageToView);
+            dbContext.PatientPackages
+                .Where(p => p.WorkRequestID == workRequestID)
+                .ExecuteUpdate(setters => setters.SetProperty(p => p.IsDeleted, true));
             dbContext.SaveChanges();
 
             if (editType == EditType.POSTING) return RedirectToPage("/Posting");

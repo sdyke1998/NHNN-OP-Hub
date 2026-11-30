@@ -28,6 +28,7 @@ namespace NHNN_OP_Hub
             builder.Services.AddDbContext<PatientPackageDbContext>();
             builder.Services.AddDbContext<UserDbContext>();
             builder.Services.AddSingleton<Notifications>();
+            builder.Services.AddScoped<PasswordHasher<NHNN_OP_Hub.Models.User>>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

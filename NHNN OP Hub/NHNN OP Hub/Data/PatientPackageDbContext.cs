@@ -12,10 +12,7 @@ namespace NHNN_OP_Hub.Data
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<PatientPackage>()
-                .OwnsOne(ptpkg => ptpkg.History, history =>
-                {
-                    history.PrimitiveCollection(hx => hx.Changes);
-                });
+                .OwnsOne(ptpkg => ptpkg.History, history => history.PrimitiveCollection(hx => hx.Changes));
 
             modelBuilder.Entity<PatientPackage>()
                 .HasDiscriminator<string>("PackageType")

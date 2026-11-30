@@ -33,6 +33,9 @@ namespace NHNN_OP_Hub.Migrations.PatientPackageDb
                     b.Property<DateTime>("DateDispensed")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsPaying")
                         .HasColumnType("bit");
 

@@ -65,6 +65,7 @@ namespace NHNN_OP_Hub.Pages
         public void ShowRecentPatients(int days_ago = 7)
         {
             PackagesToDisplay = dbContext.PatientPackages.OfType<PostingPackage>()
+                .Where(p => p.IsDeleted == false)
                 .Where(p => p.DateDispensed >= DateTime.Now.AddDays(-days_ago))
                 .OrderBy(p => p.DateDispensed).ToList<PostingPackage>();
         }
@@ -79,7 +80,7 @@ namespace NHNN_OP_Hub.Pages
         {
             SearchPatientErrorMessage = "";
 
-            IQueryable<PostingPackage> p_pkg = dbContext.PatientPackages.OfType<PostingPackage>();
+            IQueryable<PostingPackage> p_pkg = dbContext.PatientPackages.OfType<PostingPackage>().Where(p => p.IsDeleted == false);
 
             if (ByDate is not null)
             {

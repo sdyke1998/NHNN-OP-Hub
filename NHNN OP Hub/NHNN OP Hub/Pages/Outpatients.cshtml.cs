@@ -133,8 +133,9 @@ namespace NHNN_OP_Hub.Pages
         public void ShowRecentPatients(int days_ago = 7)
         {
             PackagesToDisplay = dbContext.PatientPackages.OfType<OutpatientPackage>()
+                .Where(op => op.IsDeleted == false)
                 .Where(op => op.DateDispensed >= DateTime.Now.AddDays(-7))
-                    .OrderBy(op => op.DateDispensed).ToList<OutpatientPackage>();
+                .OrderBy(op => op.DateDispensed).ToList<OutpatientPackage>();
         }
 
         //On start-up, display all records added within the last 24hrs
@@ -147,8 +148,7 @@ namespace NHNN_OP_Hub.Pages
         {
             SearchPatientErrorMessage = "";
 
-            IQueryable<OutpatientPackage> op_pkg
-                = dbContext.PatientPackages.OfType<OutpatientPackage>();
+            IQueryable<OutpatientPackage> op_pkg = dbContext.PatientPackages.OfType<OutpatientPackage>().Where(p => p.IsDeleted == false);
 
             if(ByDate is not null)
             {
