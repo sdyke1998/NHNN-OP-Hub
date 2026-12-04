@@ -45,7 +45,7 @@ namespace NHNN_OP_Hub.Pages
                 List<Claim> claims = new List<Claim>
                 {
                     new Claim(ClaimTypes.Name, Username),
-                    new Claim(ClaimTypes.Role, "Role")//To implement user and admin roles
+                    new Claim(ClaimTypes.Role, user.access == AccessLevel.ADMIN ? "Admin" : "User")
                 };
 
                 ClaimsIdentity claimsIdentity = new ClaimsIdentity(

@@ -4,6 +4,8 @@ using NHNN_OP_Hub.Models;
 using Microsoft.EntityFrameworkCore;
 using NHNN_OP_Hub.Data;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
 using System.ComponentModel.DataAnnotations;
 
 namespace NHNN_OP_Hub.Pages
@@ -191,13 +193,22 @@ namespace NHNN_OP_Hub.Pages
  
         public async Task<IActionResult> OnPostDeletePatientAsync()
         {
-            dbContext.PatientPackages
+            if (User.IsInRole("Admin"))
+            {
+                dbContext.PatientPackages
                 .Where(p => p.WorkRequestID == workRequestID)
                 .ExecuteUpdate(setters => setters.SetProperty(p => p.IsDeleted, true));
-            dbContext.SaveChanges();
+                dbContext.SaveChanges();
 
-            if (editType == EditType.POSTING) return RedirectToPage("/Posting");
-            else return RedirectToPage("/Outpatients"); ;
+                if (editType == EditType.POSTING) return RedirectToPage("/Posting");
+                else return RedirectToPage("/Outpatients"); ;
+            }
+            else
+            {
+                ErrorMessage = "You are not authorised to perform this action";
+                return Page();
+            }
+            
         }
 
         public async Task<IActionResult> OnPostToPostingAsync() => RedirectToPage("/Posting");
